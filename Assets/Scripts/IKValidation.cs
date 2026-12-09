@@ -30,6 +30,21 @@ namespace UllIK {
                 var r=new IKRun(new KinematicChain(j),new CCDSolver(),new Vector2(10,0),0.01f,500,ReachPolicy.IterativeOnly);r.Finish();
                 return r.Success && r.Iterations==3 && Mathf.Abs(r.Error-0.004069f)<0.00005f;
             });
+            Check(log,"FABRIK agrupado: práctica (5,5)",()=>{
+                var j=new[]{JointConfig.P(1,0,3),JointConfig.R(2,90),JointConfig.P(3,2,6),JointConfig.R(1,10,true,-45,45),JointConfig.R(1,10)};
+                var r=Solve(j,new FABRIKSolver(),new Vector2(5,5));
+                return r.Success && r.Chain.GeometryViolation()<1e-5f;
+            });
+            Check(log,"FABRIK agrupado: práctica (10,0)",()=>{
+                var j=new[]{JointConfig.P(1,0,3),JointConfig.R(2,90),JointConfig.P(3,2,6),JointConfig.R(1,10,true,-45,45),JointConfig.R(1,10)};
+                var r=Solve(j,new FABRIKSolver(),new Vector2(10,0));
+                return r.Success && r.Chain.GeometryViolation()<1e-5f;
+            });
+            Check(log,"FABRIK agrupado: P consecutivas y límites",()=>{
+                var j=new[]{JointConfig.P(0.5f,0,1),JointConfig.P(0.5f,0,1),JointConfig.R(1,0),JointConfig.P(0,0,1),JointConfig.P(0,0,1)};
+                var r=Solve(j,new FABRIKSolver(),new Vector2(4,0));
+                return r.Success && r.Chain.GeometryViolation()<1e-5f;
+            });
             return log.ToString();
         }
     }

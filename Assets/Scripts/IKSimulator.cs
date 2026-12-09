@@ -80,9 +80,11 @@ namespace UllIK {
             if(target!=lastTarget || tolerance!=lastTol || maxIterations!=lastMax || reachPolicy!=lastPolicy) Restart(warmStart);
             if(continuous && (benchmark==null||!benchmark.Running)) { for(int i=0;i<Mathf.Max(1,iterationsPerFrame);i++) { fabrik.Advance();ccd.Advance(); } Draw(); }
         }
+        const float MenuTop = 8f;
+        const float MenuHeight = 180f;
         void OnGUI() {
             if(fabrik==null) { GUI.Label(new Rect(10,10,Screen.width-20,30),message); return; }
-            GUILayout.BeginArea(new Rect(10,8,Mathf.Max(100,Screen.width-20),140),GUI.skin.box);
+            GUILayout.BeginArea(new Rect(10,MenuTop,Mathf.Max(100,Screen.width-20),MenuHeight),GUI.skin.box);
             GUILayout.Label("FABRIK vs CCD | Manipuladores planos R/P | arrastra el objetivo en cualquiera de las mitades");
             GUILayout.BeginHorizontal();
             if(GUILayout.Button("Regenerar / aplicar Inspector")) ApplyConfiguration();
@@ -98,7 +100,7 @@ namespace UllIK {
             if(benchmark!=null) GUILayout.Label(benchmark.Message); GUILayout.EndHorizontal();
             GUILayout.Label(message); GUILayout.EndArea();
             Event e=Event.current;
-            if(e.type==EventType.MouseDown && e.button==0 && e.mousePosition.y>150) { dragging=true; dragLeft=e.mousePosition.x<Screen.width/2f; MoveTarget(e.mousePosition);e.Use(); }
+            if(e.type==EventType.MouseDown && e.button==0 && e.mousePosition.y>MenuTop+MenuHeight+2f) { dragging=true; dragLeft=e.mousePosition.x<Screen.width/2f; MoveTarget(e.mousePosition);e.Use(); }
             else if(e.type==EventType.MouseDrag && dragging) { MoveTarget(e.mousePosition);e.Use(); }
             else if(e.type==EventType.MouseUp && dragging) { dragging=false;e.Use(); }
             float y=Screen.height-30;
